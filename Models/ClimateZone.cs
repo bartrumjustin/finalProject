@@ -13,6 +13,6 @@ namespace finalProject.Models
         public string Name { get; set; } = string.Empty; //climate zone, 50 char max and required
 
         // Nav prop
-        public ICollection<Bird>? Birds { get; set; }
+        public ICollection<Bird> Birds { get; set; } = new List<Bird>();
     }
 }

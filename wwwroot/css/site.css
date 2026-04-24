@@ -16,9 +16,21 @@ html {
   position: relative;
   min-height: 100%;
 }
+h1,h2,p{
+    color: #0026ff;
+}
 
 body {
-  margin-bottom: 60px;
+    background-image: url(/media/Birds.jpg);
+    backdrop-filter: blur(.5);
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    margin-bottom: 60px;
+}
+div{
+    background-color: rgb(255, 255, 255, .8);
+
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

@@ -1,0 +1,54 @@
+﻿@page
+@model finalProject.Pages.Birds.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<img src="/media/cartoonBird.jpg" alt="Bird" style="opacity:.9; max-width: 200px; height:auto; border-radius: 20px;" />
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Bird[0].SpeciesName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bird[0].Color)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bird[0].IsMigratory)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Bird[0].ClimateZone)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Bird) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SpeciesName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Color)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsMigratory)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClimateZone.Name)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
